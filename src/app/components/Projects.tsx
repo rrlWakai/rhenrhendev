@@ -21,13 +21,13 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
-    title: "Luminary",
-    subtitle: "AI-powered Creative Platform",
+    title: "Yuhrum",
+    subtitle: "AI-powered Booking Platform",
     category: "Web App",
-    year: "2025",
+    year: "2026",
     description:
       "A generative AI platform enabling creators to produce cinematic video content at scale. Built with React, WebGL shaders, and a real-time collaboration layer.",
-    tags: ["React", "WebGL", "AI", "TypeScript", "WebSockets"],
+    tags: ["React", "Paymongo", "Gemini AI", "TypeScript", "ReSend"],
     image:
       "https://images.unsplash.com/photo-1766016642153-4063f568870c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1200",
     link: "#",
@@ -37,12 +37,12 @@ const projects: Project[] = [
   {
     id: 2,
     title: "Arcane Commerce",
-    subtitle: "Luxury E-Commerce Experience",
+    subtitle: "E-Commerce Experience",
     category: "E-Commerce",
-    year: "2024",
+    year: "2026",
     description:
       "A premium e-commerce experience built for a high-end fashion label. Featuring 3D product views, immersive storytelling, and zero-compromise performance.",
-    tags: ["Next.js", "Three.js", "Shopify", "GSAP", "Tailwind"],
+    tags: ["PHP", "MySQL", "InfinityFree", "Bootstrap"],
     image:
       "https://images.unsplash.com/photo-1647021038407-fca3bfd3bf0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1200",
     link: "#",
@@ -81,7 +81,13 @@ const projects: Project[] = [
   },
 ];
 
-function FeaturedProjectCard({ project, index }: { project: Project; index: number }) {
+function FeaturedProjectCard({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [hovered, setHovered] = useState(false);
@@ -99,7 +105,10 @@ function FeaturedProjectCard({ project, index }: { project: Project; index: numb
       onMouseLeave={() => setHovered(false)}
     >
       {/* Image - alternating side */}
-      <div className={`relative overflow-hidden ${isEven ? "lg:order-1" : "lg:order-2"}`} style={{ minHeight: 480 }}>
+      <div
+        className={`relative overflow-hidden ${isEven ? "lg:order-1" : "lg:order-2"}`}
+        style={{ minHeight: 480 }}
+      >
         <motion.div
           className="absolute inset-0"
           animate={{ scale: hovered ? 1.04 : 1 }}
@@ -258,7 +267,13 @@ function FeaturedProjectCard({ project, index }: { project: Project; index: numb
   );
 }
 
-function SmallProjectCard({ project, index }: { project: Project; index: number }) {
+function SmallProjectCard({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
   const [hovered, setHovered] = useState(false);
@@ -269,7 +284,11 @@ function SmallProjectCard({ project, index }: { project: Project; index: number 
       className="group relative overflow-hidden border border-[#f0ece4]/07 hover:border-[#c9a96e]/25 transition-all duration-500 cursor-none"
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.15, duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+      transition={{
+        delay: index * 0.15,
+        duration: 0.8,
+        ease: [0.76, 0, 0.24, 1],
+      }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-cursor-hover
@@ -291,7 +310,8 @@ function SmallProjectCard({ project, index }: { project: Project; index: number 
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(to bottom, transparent 30%, rgba(8,8,8,0.95) 100%)",
+            background:
+              "linear-gradient(to bottom, transparent 30%, rgba(8,8,8,0.95) 100%)",
           }}
         />
         <motion.div
@@ -382,18 +402,21 @@ export function Projects() {
       className="relative py-40 overflow-hidden"
       style={{ backgroundColor: "#050505" }}
     >
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9a96e]/15 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-[#c9a96e]/15 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-16 lg:px-24 mb-20">
         <ScrollReveal direction="left">
           <div className="flex items-center gap-4 mb-8">
             <span
               className="text-[#c9a96e]/40 tracking-[0.4em] uppercase"
-              style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px" }}
+              style={{
+                fontFamily: "'Space Mono', monospace",
+                fontSize: "10px",
+              }}
             >
               03 / Work
             </span>
-            <div className="flex-1 h-px bg-gradient-to-r from-[#c9a96e]/20 to-transparent max-w-32" />
+            <div className="flex-1 h-px bg-linear-to-r from-[#c9a96e]/20 to-transparent max-w-32" />
           </div>
         </ScrollReveal>
 
@@ -409,8 +432,7 @@ export function Projects() {
                 letterSpacing: "-0.01em",
               }}
             >
-              Selected{" "}
-              <em className="text-[#c9a96e]">projects</em>
+              Selected <em className="text-[#c9a96e]">projects</em>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
@@ -422,7 +444,8 @@ export function Projects() {
                 lineHeight: 1.8,
               }}
             >
-              A curated selection of work spanning product design, creative development, and digital experiences.
+              A curated selection of work spanning product design, creative
+              development, and digital experiences.
             </p>
           </ScrollReveal>
         </div>

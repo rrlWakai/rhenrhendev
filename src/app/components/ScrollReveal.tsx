@@ -29,20 +29,16 @@ export function ScrollReveal({
     right: { y: 0, x: -40 },
     none: { y: 0, x: 0 },
   };
-
   const variants = {
-    hidden: {
-      opacity: 0,
-      ...dirMap[direction],
-    },
+    hidden: { opacity: 0, x: -30, y: 10 },
     visible: {
       opacity: 1,
       x: 0,
       y: 0,
       transition: {
-        duration,
-        delay,
-        ease: [0.76, 0, 0.24, 1],
+        duration: 0.8,
+        delay: 0.1,
+        ease: "easeOut",
       },
     },
   };

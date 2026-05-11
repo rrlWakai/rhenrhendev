@@ -1,6 +1,15 @@
 import React, { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "motion/react";
-import { ArrowUpRight, Send, Github, Twitter, Linkedin, Mail } from "lucide-react";
+import {
+  ArrowUpRight,
+  Send,
+  Github,
+  Linkedin,
+  Mail,
+  Phone,
+  CalendarDays,
+  Paperclip,
+} from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
 
 interface FormData {
@@ -10,11 +19,25 @@ interface FormData {
   message: string;
 }
 
+const CONTACT_EMAIL = "lumborhenrhena@gmail.com";
+const CONTACT_PHONE = "+639612961879";
+const BOOK_CALL_URL = "https://calendly.com/your-handle/intro-call";
+const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL ?? "/api/contact";
+
 const socials = [
-  { icon: Github, label: "GitHub", href: "#", username: "@alexmorgan" },
-  { icon: Twitter, label: "Twitter", href: "#", username: "@alex_dev" },
-  { icon: Linkedin, label: "LinkedIn", href: "#", username: "alex-morgan" },
-  { icon: Mail, label: "Email", href: "mailto:hello@alexmorgan.dev", username: "hello@alexmorgan.dev" },
+  {
+    icon: Github,
+    label: "GitHub",
+    href: "https://github.com/rrlWakai",
+    username: "@rrlWakai",
+  },
+  { icon: Linkedin, label: "LinkedIn", href: "#", username: "rhenrhenalumbo" },
+  {
+    icon: Mail,
+    label: "Email",
+    href: "mailto:lumborhenrhena@gmail.com",
+    username: "lumborhenrhena@gmail.com",
+  },
 ];
 
 function FloatingLabel({ label, value }: { label: string; value: string }) {
@@ -53,14 +76,42 @@ export function Contact() {
   const [focused, setFocused] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [attachment, setAttachment] = useState<File | null>(null);
+  const [submitError, setSubmitError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setLoading(false);
-    setSubmitted(true);
+    setSubmitError("");
+
+    try {
+      const payload = new FormData();
+      payload.append("name", formData.name);
+      payload.append("email", formData.email);
+      payload.append("project", formData.project);
+      payload.append("message", formData.message);
+
+      if (attachment) {
+        payload.append("attachment", attachment);
+      }
+
+      const response = await fetch(CONTACT_API_URL, {
+        method: "POST",
+        body: payload,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to submit form");
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        "Message couldn't be sent right now. Please use direct email below.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -70,7 +121,7 @@ export function Contact() {
       style={{ backgroundColor: "#050505" }}
       ref={ref}
     >
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9a96e]/15 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-[#c9a96e]/15 to-transparent" />
 
       {/* Background glow */}
       <div
@@ -78,7 +129,8 @@ export function Contact() {
         style={{
           width: 800,
           height: 400,
-          background: "radial-gradient(ellipse at center bottom, rgba(201,169,110,0.04) 0%, transparent 70%)",
+          background:
+            "radial-gradient(ellipse at center bottom, rgba(201,169,110,0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -87,11 +139,14 @@ export function Contact() {
           <div className="flex items-center gap-4 mb-8">
             <span
               className="text-[#c9a96e]/40 tracking-[0.4em] uppercase"
-              style={{ fontFamily: "'Space Mono', monospace", fontSize: "10px" }}
+              style={{
+                fontFamily: "'Space Mono', monospace",
+                fontSize: "10px",
+              }}
             >
               05 / Contact
             </span>
-            <div className="flex-1 h-px bg-gradient-to-r from-[#c9a96e]/20 to-transparent max-w-32" />
+            <div className="flex-1 h-px bg-linear-to-r from-[#c9a96e]/20 to-transparent max-w-32" />
           </div>
         </ScrollReveal>
 
@@ -166,7 +221,9 @@ export function Contact() {
                   <input
                     type="text"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
                     onFocus={() => setFocused("name")}
                     onBlur={() => setFocused(null)}
                     className="w-full bg-transparent pt-4 outline-none text-[#f0ece4]"
@@ -185,7 +242,9 @@ export function Contact() {
                   <input
                     type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                     onFocus={() => setFocused("email")}
                     onBlur={() => setFocused(null)}
                     className="w-full bg-transparent pt-4 outline-none text-[#f0ece4]"
@@ -200,11 +259,16 @@ export function Contact() {
 
                 {/* Project type */}
                 <div className="relative pb-4 border-b border-[#f0ece4]/10 focus-within:border-[#c9a96e]/40 transition-colors duration-300">
-                  <FloatingLabel label="Project Type" value={formData.project} />
+                  <FloatingLabel
+                    label="Project Type"
+                    value={formData.project}
+                  />
                   <input
                     type="text"
                     value={formData.project}
-                    onChange={(e) => setFormData({ ...formData, project: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, project: e.target.value })
+                    }
                     onFocus={() => setFocused("project")}
                     onBlur={() => setFocused(null)}
                     className="w-full bg-transparent pt-4 outline-none text-[#f0ece4]"
@@ -224,7 +288,9 @@ export function Contact() {
                     animate={{
                       y: formData.message ? -22 : 0,
                       scale: formData.message ? 0.8 : 1,
-                      color: formData.message ? "#c9a96e" : "rgba(240,236,228,0.25)",
+                      color: formData.message
+                        ? "#c9a96e"
+                        : "rgba(240,236,228,0.25)",
                     }}
                     initial={{ y: 0, color: "rgba(240,236,228,0.25)" }}
                     transition={{ duration: 0.25 }}
@@ -239,7 +305,9 @@ export function Contact() {
                   <textarea
                     rows={4}
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
                     onFocus={() => setFocused("message")}
                     onBlur={() => setFocused(null)}
                     className="w-full bg-transparent pt-8 outline-none text-[#f0ece4] resize-none"
@@ -251,6 +319,39 @@ export function Contact() {
                     required
                   />
                 </div>
+
+                {/* Attachment */}
+                <div className="relative pb-4 border-b border-[#f0ece4]/10 focus-within:border-[#c9a96e]/40 transition-colors duration-300">
+                  <label
+                    className="flex items-center gap-3 text-[#f0ece4]/55 cursor-pointer"
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "14px",
+                    }}
+                  >
+                    <Paperclip size={14} color="rgba(201,169,110,0.7)" />
+                    <span>{attachment ? attachment.name : "Attach File"}</span>
+                    <input
+                      type="file"
+                      onChange={(e) =>
+                        setAttachment(e.target.files?.[0] ?? null)
+                      }
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                {submitError && (
+                  <p
+                    className="text-red-300/80"
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "13px",
+                    }}
+                  >
+                    {submitError}
+                  </p>
+                )}
 
                 {/* Submit */}
                 <motion.button
@@ -279,7 +380,11 @@ export function Contact() {
                       <motion.div
                         className="w-4 h-4 border border-current rounded-full border-t-transparent"
                         animate={{ rotate: 360 }}
-                        transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                        transition={{
+                          duration: 0.8,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
                       />
                     ) : (
                       <>
@@ -323,7 +428,8 @@ export function Contact() {
                     lineHeight: 1.8,
                   }}
                 >
-                  Thank you for reaching out. I'll review your message and get back to you within 24 hours.
+                  Thank you for reaching out. I'll review your message and get
+                  back to you within 24 hours.
                 </p>
               </motion.div>
             )}
@@ -342,7 +448,9 @@ export function Contact() {
                     lineHeight: 1.9,
                   }}
                 >
-                  I'm currently open to new opportunities — whether it's a full-time role, a freelance project, or a creative collaboration. Let's create something extraordinary together.
+                  I'm currently open to new opportunities — whether it's a
+                  full-time role, a freelance project, or a creative
+                  collaboration. Let's create something extraordinary together.
                 </p>
               </ScrollReveal>
 
@@ -361,7 +469,7 @@ export function Contact() {
                     Direct Email
                   </p>
                   <a
-                    href="mailto:hello@alexmorgan.dev"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="group flex items-center gap-2 text-[#f0ece4]/70 hover:text-[#c9a96e] transition-colors duration-300"
                     style={{
                       fontFamily: "'Space Grotesk', sans-serif",
@@ -370,13 +478,48 @@ export function Contact() {
                     }}
                     data-cursor-hover
                   >
-                    hello@alexmorgan.dev
+                    {CONTACT_EMAIL}
                     <motion.span
                       className="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       whileHover={{ rotate: 45 }}
                     >
                       <ArrowUpRight size={18} />
                     </motion.span>
+                  </a>
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={0.45}>
+                <div className="grid sm:grid-cols-2 gap-3 mb-12">
+                  <a
+                    href={`tel:${CONTACT_PHONE}`}
+                    className="group flex items-center justify-center gap-2 py-4 border border-[#c9a96e]/25 text-[#f0ece4]/75 hover:bg-[#c9a96e] hover:text-[#050505] transition-all duration-300"
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "12px",
+                      letterSpacing: "0.18em",
+                      textTransform: "uppercase",
+                    }}
+                    data-cursor-hover
+                  >
+                    <Phone size={14} />
+                    Call
+                  </a>
+                  <a
+                    href={BOOK_CALL_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-center gap-2 py-4 border border-[#c9a96e]/25 text-[#f0ece4]/75 hover:bg-[#c9a96e] hover:text-[#050505] transition-all duration-300"
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "12px",
+                      letterSpacing: "0.18em",
+                      textTransform: "uppercase",
+                    }}
+                    data-cursor-hover
+                  >
+                    <CalendarDays size={14} />
+                    Book A Call
                   </a>
                 </div>
               </ScrollReveal>
@@ -440,7 +583,7 @@ export function Contact() {
                     textTransform: "uppercase",
                   }}
                 >
-                  © 2025 Alex Morgan. All rights reserved.
+                  © 2026 Rhen-Rhen A. Lumbo. All rights reserved.
                 </p>
               </div>
             </ScrollReveal>

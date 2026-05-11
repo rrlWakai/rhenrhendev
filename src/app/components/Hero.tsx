@@ -1,21 +1,44 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from "motion/react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValue,
+} from "motion/react";
 import { ArrowDown } from "lucide-react";
 
 const techStack = [
   { label: "React", x: "8%", y: "22%", delay: 1.2 },
   { label: "TypeScript", x: "82%", y: "18%", delay: 1.4 },
   { label: "Node.js", x: "6%", y: "68%", delay: 1.6 },
-  { label: "Three.js", x: "78%", y: "72%", delay: 1.3 },
+  { label: "TailwindCSS", x: "78%", y: "72%", delay: 1.3 },
   { label: "Next.js", x: "90%", y: "45%", delay: 1.5 },
-  { label: "GraphQL", x: "2%", y: "45%", delay: 1.7 },
+  { label: "POSTGRESQL", x: "2%", y: "45%", delay: 1.7 },
 ];
 
-function FloatingTechPill({ label, x, y, delay }: { label: string; x: string; y: string; delay: number }) {
+function FloatingTechPill({
+  label,
+  x,
+  y,
+  delay,
+}: {
+  label: string;
+  x: string;
+  y: string;
+  delay: number;
+}) {
   return (
     <motion.div
       className="absolute hidden lg:flex items-center gap-2 px-4 py-2 border border-[#c9a96e]/20 bg-[#0a0a0a]/60 backdrop-blur-md"
-      style={{ left: x, top: y, fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.15em", color: "#c9a96e" }}
+      style={{
+        left: x,
+        top: y,
+        fontFamily: "'Space Mono', monospace",
+        fontSize: "10px",
+        letterSpacing: "0.15em",
+        color: "#c9a96e",
+      }}
       initial={{ opacity: 0, scale: 0.8, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ delay, duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
@@ -26,7 +49,7 @@ function FloatingTechPill({ label, x, y, delay }: { label: string; x: string; y:
   );
 }
 
-const titleWords = ["CREATIVE", "FRONTEND", "DEVELOPER"];
+const titleWords = ["CREATIVE", "WEB", "DEVELOPER"];
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,7 +96,8 @@ export function Hero() {
           translateY: "-50%",
           width: 600,
           height: 600,
-          background: "radial-gradient(circle, rgba(201,169,110,0.07) 0%, transparent 70%)",
+          background:
+            "radial-gradient(circle, rgba(201,169,110,0.07) 0%, transparent 70%)",
           borderRadius: "50%",
         }}
       />
@@ -81,14 +105,14 @@ export function Hero() {
       {/* Background geometric lines */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
-          className="absolute top-0 left-1/2 w-px bg-gradient-to-b from-transparent via-[#c9a96e]/20 to-transparent"
+          className="absolute top-0 left-1/2 w-px bg-linear-to-b from-transparent via-[#c9a96e]/20 to-transparent"
           style={{ height: "100%", translateX: "-50%" }}
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ duration: 1.5, delay: 0.5, ease: [0.76, 0, 0.24, 1] }}
         />
         <motion.div
-          className="absolute top-1/2 left-0 h-px bg-gradient-to-r from-transparent via-[#c9a96e]/10 to-transparent"
+          className="absolute top-1/2 left-0 h-px bg-linear-to-r from-transparent via-[#c9a96e]/10 to-transparent"
           style={{ width: "100%", translateY: "-50%" }}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
@@ -101,7 +125,8 @@ export function Hero() {
           style={{
             width: 500,
             height: 500,
-            background: "radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%)",
+            background:
+              "radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%)",
           }}
           animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -111,7 +136,8 @@ export function Hero() {
           style={{
             width: 600,
             height: 600,
-            background: "radial-gradient(circle, rgba(60,60,120,0.08) 0%, transparent 70%)",
+            background:
+              "radial-gradient(circle, rgba(60,60,120,0.08) 0%, transparent 70%)",
           }}
           animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -143,7 +169,7 @@ export function Hero() {
               fontSize: "11px",
             }}
           >
-            Portfolio 2025
+            Portfolio 2026
           </span>
           <div className="w-12 h-px bg-[#c9a96e]/50" />
         </motion.div>
@@ -160,7 +186,8 @@ export function Hero() {
                   fontWeight: 300,
                   letterSpacing: "-0.02em",
                   color: i === 1 ? "transparent" : "#f0ece4",
-                  WebkitTextStroke: i === 1 ? "1px rgba(201,169,110,0.7)" : "none",
+                  WebkitTextStroke:
+                    i === 1 ? "1px rgba(201,169,110,0.7)" : "none",
                   lineHeight: 1,
                 }}
                 initial={{ y: "100%" }}
@@ -190,7 +217,8 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.3, duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         >
-          I craft immersive digital experiences at the intersection of design and engineering — building products that feel as good as they perform.
+          I craft immersive digital experiences at the intersection of design
+          and engineering — building products that feel as good as they perform.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -201,7 +229,11 @@ export function Hero() {
           transition={{ delay: 1.5, duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         >
           <button
-            onClick={() => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() =>
+              document
+                .querySelector("#projects")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
             className="group relative px-8 py-4 bg-[#c9a96e] text-[#050505] overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(201,169,110,0.3)]"
             style={{
               fontFamily: "'Space Grotesk', sans-serif",

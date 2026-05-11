@@ -31,7 +31,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center"
+          className="fixed inset-0 z-99999 flex flex-col items-center justify-center"
           style={{ backgroundColor: "#050505" }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
@@ -59,7 +59,10 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
             <motion.p
               className="text-[#f0ece4]/40 tracking-[0.4em] uppercase"
-              style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px" }}
+              style={{
+                fontFamily: "'Space Grotesk', sans-serif",
+                fontSize: "11px",
+              }}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}

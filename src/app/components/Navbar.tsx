@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll } from "motion/react";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -30,7 +30,7 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        className="fixed top-0 left-0 right-0 z-[1000] px-8 py-6 flex items-center justify-between"
+        className="fixed top-0 left-0 right-0 z-1000 px-8 py-6 flex items-center justify-between"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.5, ease: [0.76, 0, 0.24, 1] }}
@@ -44,7 +44,9 @@ export function Navbar() {
           }}
           transition={{ duration: 0.4 }}
           style={{
-            borderBottom: scrolled ? "1px solid rgba(201,169,110,0.08)" : "none",
+            borderBottom: scrolled
+              ? "1px solid rgba(201,169,110,0.08)"
+              : "none",
           }}
         />
 
@@ -66,7 +68,7 @@ export function Navbar() {
               fontWeight: 500,
             }}
           >
-            ALEX.DEV
+            Rhen-Rhen.DEV
           </span>
         </button>
 
@@ -123,6 +125,7 @@ export function Navbar() {
 
         {/* Mobile menu button */}
         <button
+          title="sa"
           className="md:hidden relative z-10 w-8 h-6 flex flex-col justify-between"
           onClick={() => setMenuOpen(!menuOpen)}
           style={{ background: "none", border: "none", cursor: "pointer" }}
@@ -147,7 +150,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       <motion.div
-        className="fixed inset-0 z-[999] flex flex-col items-center justify-center md:hidden"
+        className="fixed inset-0 z-999 flex flex-col items-center justify-center md:hidden"
         style={{ backgroundColor: "#050505" }}
         initial={{ clipPath: "circle(0% at 100% 0%)" }}
         animate={{
@@ -177,7 +180,10 @@ export function Navbar() {
                 opacity: menuOpen ? 1 : 0,
                 x: menuOpen ? 0 : -40,
               }}
-              transition={{ delay: menuOpen ? 0.2 + i * 0.08 : 0, duration: 0.5 }}
+              transition={{
+                delay: menuOpen ? 0.2 + i * 0.08 : 0,
+                duration: 0.5,
+              }}
             >
               {link.label}
             </motion.button>
