@@ -1,0 +1,36 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+
+@import 'tw-animate-css';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    cursor: none !important;
+  }
+
+  ::selection {
+    background-color: rgba(201, 169, 110, 0.25);
+    color: #f0ece4;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(201, 169, 110, 0.25);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(201, 169, 110, 0.45);
+  }
+}
